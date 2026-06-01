@@ -48,36 +48,52 @@ class Program
 
         return opcoes[numeroAleatorio];
     }
-
-    static char? ObterPalavra()
+    static void ObterPalavra()
     {
         Console.WriteLine("------------------------------");
-        Console.WriteLine("Digite uma letra ou palavra");
+        Console.WriteLine("Digite uma palavra ou letra");
         Console.WriteLine("------------------------------");
         Console.Write(">");
         string? entrada = Console.ReadLine();
 
-        while (!string.IsNullOrWhiteSpace(entrada))
+        while (true)
         {
-            entrada = entrada.Trim().ToUpperInvariant();
-            char letra = entrada[0];
+            while (ValidarPalavra(entrada))
+            {
+                entrada = entrada!.Trim().ToUpperInvariant();
+                char letra = entrada[0];
+                verificarAcerto(letra);
 
-            ValidarPalavra(letra);
+                Console.Clear();
+                Console.WriteLine("------------------------------");
+                Console.WriteLine("Digite uma palavra ou letra");
+                Console.WriteLine("------------------------------");
+                Console.Write(">");
+                entrada = Console.ReadLine();
+            }
 
-            Console.Clear();
             Console.WriteLine("------------------------------");
-            Console.WriteLine("Digite uma letra ou palavra");
+            Console.WriteLine("ERRO o que foi digitado nao e uma palavra");
+            Console.WriteLine("------------------------------");
+            Console.WriteLine("Digite uma palavra valida");
             Console.WriteLine("------------------------------");
             Console.Write(">");
             entrada = Console.ReadLine();
         }
-    }
-    static bool ValidarPalavra(char letra)
-    {
-        return false;
-    }
 
-    static bool verificarAcerto()
+    }
+    static bool ValidarPalavra(string? palavra)
+    {
+        if (string.IsNullOrEmpty(palavra))
+            return false;
+
+        for (int i = 0; i < palavra.Length; i++)
+            if (char.IsDigit(palavra[i]))
+                return false;
+
+        return true;
+    }
+    static bool verificarAcerto(char letra)
     {
 
     }
