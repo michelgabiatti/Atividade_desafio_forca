@@ -1,4 +1,5 @@
-﻿using System.Security.Cryptography;
+﻿using System.Reflection.Metadata.Ecma335;
+using System.Security.Cryptography;
 
 namespace AtividadeForca.ConsoleApp;
 
@@ -48,7 +49,7 @@ class Program
 
         return opcoes[numeroAleatorio];
     }
-    static void ObterPalavra()
+    static void ObterLetra()
     {
         Console.WriteLine("------------------------------");
         Console.WriteLine("Digite uma palavra ou letra");
@@ -62,7 +63,6 @@ class Program
             {
                 entrada = entrada!.Trim().ToUpperInvariant();
                 char letra = entrada[0];
-                verificarAcerto(letra);
 
                 Console.Clear();
                 Console.WriteLine("------------------------------");
@@ -80,7 +80,6 @@ class Program
             Console.Write(">");
             entrada = Console.ReadLine();
         }
-
     }
     static bool ValidarPalavra(string? palavra)
     {
@@ -95,6 +94,13 @@ class Program
     }
     static bool verificarAcerto(char letra)
     {
+        string palavraAleatoria = ObterPalavraAleatoria();
 
+        for (int i = 0; i < palavraAleatoria.Length; i++)
+        {
+            if (palavraAleatoria[i] == letra)
+                return true;
+        }
+        return false;
     }
 }
