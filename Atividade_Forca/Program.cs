@@ -1,9 +1,17 @@
 ﻿using System.Security.Cryptography;
 
-static string ObterPalavraAleatoria()
-{
-    Dictionary<int, string> opcoes = new(){
+namespace AtividadeForca.ConsoleApp;
 
+class Program
+{
+    static void Main(string[] args)
+    {
+        string palavraAleatoria = ObterPalavraAleatoria();
+    }
+    static string ObterPalavraAleatoria()
+    {
+        Dictionary<int, string> opcoes = new()
+    {
         {0, "ABACATE"},
         {1, "ABACAXI"},
         {2, "ACEROLA"},
@@ -36,7 +44,41 @@ static string ObterPalavraAleatoria()
         {29, "UVAIA"}
     };
 
-    int numeroAleatorio = RandomNumberGenerator.GetInt32(opcoes.Count);
+        int numeroAleatorio = RandomNumberGenerator.GetInt32(opcoes.Count);
 
-    return opcoes[numeroAleatorio];
+        return opcoes[numeroAleatorio];
+    }
+
+    static char? ObterPalavra()
+    {
+        Console.WriteLine("------------------------------");
+        Console.WriteLine("Digite uma letra ou palavra");
+        Console.WriteLine("------------------------------");
+        Console.Write(">");
+        string? entrada = Console.ReadLine();
+
+        while (!string.IsNullOrWhiteSpace(entrada))
+        {
+            entrada = entrada.Trim().ToUpperInvariant();
+            char letra = entrada[0];
+
+            ValidarPalavra(letra);
+
+            Console.Clear();
+            Console.WriteLine("------------------------------");
+            Console.WriteLine("Digite uma letra ou palavra");
+            Console.WriteLine("------------------------------");
+            Console.Write(">");
+            entrada = Console.ReadLine();
+        }
+    }
+    static bool ValidarPalavra(char letra)
+    {
+        return false;
+    }
+
+    static bool verificarAcerto()
+    {
+
+    }
 }
