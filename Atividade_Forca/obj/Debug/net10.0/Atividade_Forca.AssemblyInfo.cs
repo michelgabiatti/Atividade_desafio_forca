@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Atividade_Forca")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+6d8f6e804c39f31edb22ed59e812bd1138895490")]
 [assembly: System.Reflection.AssemblyProductAttribute("Atividade_Forca")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Atividade_Forca")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
